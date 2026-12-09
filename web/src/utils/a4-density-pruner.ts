@@ -70,7 +70,7 @@ export function estimateCVHeight(
       let itemHeight = 22;
       const linePx = spacing === "compact" ? 17.4 : spacing === "relaxed" ? 19.4 : 18.1;
       bullets.forEach(bullet => {
-        const cleanBullet = bullet.replace(/^[•\-\*]\s*/, "");
+        const cleanBullet = bullet.replace(/^[•\-*]\s*/, "");
         const bulletLines = Math.max(1, Math.ceil(cleanBullet.length / 92));
         itemHeight += Math.round(bulletLines * linePx) + 3;
       });

@@ -1,0 +1,99 @@
+/* ==========================================================================
+   DESIGN TOKENS — camada semântica do Vitae Studio (Vanilla CSS)
+   Fonte única de cores/espaços/raios/sombras da interface (chrome).
+   A folha A4 e os temas do currículo NÃO usam estes tokens — ficam nos
+   arquivos do preview (cv-preview.component.css) e no @media print.
+   ========================================================================== */
+
+:root {
+  /* Superfícies e bordas */
+  --bg-canvas: #edf0f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --border-strong: #c3cedd;
+
+  /* Marca (roxo oficial do produto) */
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-active: #5b21b6;
+  --brand-soft: #f3efff;
+  --brand-ring: rgba(124, 58, 237, 0.28);
+
+  /* Texto */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #7c8aa0;
+
+  /* Semânticos */
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --info-bg: #eef2ff;
+
+  /* Espaçamento (grade de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Raios — escala única: input/botão 10, card 12, modal 16, pill só em badge */
+  --radius-input: 10px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+  --radius-pill: 999px;
+
+  /* Sombras tingidas de slate */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 8px 24px -8px rgb(15 23 42 / 0.14), 0 2px 6px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 24px 48px -12px rgb(15 23 42 / 0.22), 0 4px 12px rgb(15 23 42 / 0.08);
+  --sheet-shadow: 0 18px 40px -12px rgb(15 23 42 / 0.2), 0 4px 10px rgb(15 23 42 / 0.08);
+
+  /* Tipografia */
+  --font-size-display: 1.75rem;
+  --font-size-title: 1rem;
+  --font-size-body: 0.875rem;
+  --font-size-label: 0.75rem;
+  --font-size-helper: 0.8rem;
+
+  /* Interação */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 160ms;
+  --touch-target: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0b1120;
+    --bg-surface: #111a2e;
+    --bg-elevated: #1e293b;
+    --bg-subtle: #16233b;
+    --border-subtle: #26334d;
+    --border-strong: #3b4f73;
+    --text-primary: #f1f5f9;
+    --text-secondary: #a8b6cc;
+    --text-muted: #7c8aa5;
+    --brand-soft: rgba(167, 139, 250, 0.14);
+    --success-bg: rgba(22, 163, 74, 0.12);
+    --warning-bg: rgba(217, 119, 6, 0.12);
+    --danger-bg: rgba(220, 38, 38, 0.12);
+    --info-bg: rgba(99, 102, 241, 0.14);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.55), 0 4px 12px rgb(0 0 0 / 0.35);
+    --sheet-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5), 0 4px 10px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

@@ -3,8 +3,8 @@ version: alpha
 name: Vitae Studio Design System
 description: Clean, high-contrast workspace and A4 document builder design tokens for Vitae Studio.
 colors:
-  primary: "#2563EB"
-  primary-hover: "#1D4ED8"
+  primary: "#7C3AED"
+  primary-hover: "#6D28D9"
   secondary: "#0F172A"
   tertiary: "#10B981"
   neutral: "#F8FAFC"
@@ -66,7 +66,11 @@ Vitae Studio is a focused, distraction-free professional resume studio combining
 
 ## Colors
 - **Surface (`#FFFFFF` / Dark `#1E293B`):** Crisp elevated cards and modals.
-- **Primary (`#2563EB` / Existing Studio Tokens):** High-contrast interactive states for document actions and dropzone highlights.
+- **Primary (`#7C3AED`, hover `#6D28D9`):** Roxo oficial do produto para o chrome da interface
+  (botões, foco, badges). Implementado como tokens semânticos em
+  `web/src/styles/tokens.css` (`--brand`, `--bg-canvas/surface/elevated/subtle`,
+  `--border-subtle/strong`, raios `10/12/16`, sombras tingidas). A cor de destaque
+  **da folha A4** continua sendo o `accentColor` escolhido pelo usuário no tema.
 - **Semantic Feedback (`#16A34A` / `#EF4444`):** Clear validation states for file parsing, ATS checks, and AI status indicators.
 
 ## Typography
@@ -83,7 +87,9 @@ Vitae Studio is a focused, distraction-free professional resume studio combining
 
 ## Components
 - **Resume Upload Dropzone:** Interactive drag-and-drop container with dashed border, tactile hover/drag-active states, file metadata badge, and step-by-step progress bar.
+- **Resume Switcher (`components/ui/resume-switcher/`):** Custom navbar dropdown (never a native `<select>`) sharing the semantic tokens in `web/src/styles/tokens.css` — 40px trigger on `--bg-subtle` with brand-soft document icon, count badge and rotating chevron (hover `--border-strong`, open/focus `--brand` + `--brand-ring`); elevated blur panel (`--radius-card`, `--shadow-lg`) with uppercase micro-label header, active item on `--brand-soft` with check + `Principal` tag, per-item delete in `--danger`/`--danger-bg` (confirmation via the app Modal; the last remaining resume cannot be deleted), arrow-key navigation, and a `--brand-soft` "Novo currículo" footer action. Touch targets ≥44px below 1024px.
 
+- **Auth Screen (`features/auth/components/auth-screen.component.tsx`, Tailwind v4 buildado):** the one intentionally dark surface — obsidian `--color-brand-obsidian` (`#06080F`, defined in `web/src/styles/tailwind.css` `@theme` alongside `--color-brand-violet`/`--color-brand-indigo`) with a 24px dot grid and blurred violet/indigo spotlights. Mobile-first: compact brand bar, hero ("Seu próximo passo, em uma página."), glass mini-resume preview with `Ajustado para 1 página (A4)` + `96% ATS` chips, then a glass auth card (`bg-white/[0.03]`, `backdrop-blur-xl`, `rounded-2xl`) with sliding-pill Entrar/Criar conta tabs, icon inputs on `bg-black/25`, show/hide password, violet→indigo gradient CTA with glow, and inline error states (`border-red-500/30 bg-red-500/5 text-red-400`, `animate-auth-pop`). At ≥1024px it becomes a split view (hero + benefits left, auth card right). The screen owns its scroll (`h-dvh overflow-y-auto`) because `body` is `overflow:hidden`; it stays `no-print` and never leaks into the A4 sheet. No password-reset flow exists in the API yet — "Esqueceu a senha?" shows an honest inline notice instead of a dead link.
 ## Do's and Don'ts
 - **Do** reuse existing CSS custom properties (`--db-card-bg`, `--db-border`, `--db-text-primary`, `--db-input-bg`) so light and dark mode work seamlessly.
 - **Don't** auto-overwrite user resume fields without explicit confirmation in the modal after extraction completes.

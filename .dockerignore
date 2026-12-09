@@ -20,3 +20,7 @@
 # Local env files
 **/.env
 **/.env.local
+
+# Segredos e credenciais locais (nunca assar na imagem)
+**/.secrets.json
+**/settings.json

@@ -1,4 +1,22 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=America/Sao_Paulo
+      - POSTGRES_DB=vitae_studio
+      - POSTGRES_USER=vitae
+      - POSTGRES_PASSWORD=vitae
+    expose:
+      - "5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vitae -d vitae_studio"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
   redis:
     image: redis:7.4-alpine
     restart: unless-stopped
@@ -28,6 +46,7 @@ services:
       - API_PORT=3000
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - DATABASE_URL=postgresql://vitae:vitae@postgres:5432/vitae_studio
       - PUPPETEER_HEADLESS=true
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
       - RESOURCES_DIR=/app/resources
@@ -35,6 +54,8 @@ services:
       - api_resources:/app/resources
     depends_on:
       redis:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
@@ -63,4 +84,6 @@ volumes:
   redis_data:
     driver: local
   api_resources:
+    driver: local
+  postgres_data:
     driver: local
